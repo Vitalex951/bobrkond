@@ -18,7 +18,16 @@
   line-height: 1.25;
 }
 
-.privacy__text {
+.privacy__text,
+.privacy__list {
   margin-top: 10px;
   color: var(--color-muted);
+  overflow-wrap: break-word;
+}
+
+.privacy__list {
+  display: grid;
+  gap: 6px;
+  padding-left: 20px;
+  list-style: disc;
 }

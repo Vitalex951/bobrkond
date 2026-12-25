@@ -1,0 +1,61 @@
+@use '../styles/media';
+
+.privacy-purposes {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.5;
+
+  // На узком экране каждая строка становится отдельным блоком с подписями
+  @include media.tablet-small {
+    display: block;
+
+    tbody {
+      display: block;
+    }
+  }
+}
+
+.privacy-purposes__head {
+  text-align: left;
+
+  @include media.tablet-small {
+    display: none;
+  }
+}
+
+.privacy-purposes__row {
+  color: var(--color-muted);
+
+  @include media.tablet-small {
+    display: block;
+    padding: 16px 0;
+    border-top: 1px solid var(--color-line);
+  }
+}
+
+.privacy-purposes__cell {
+  width: 25%;
+  padding: 14px 20px 14px 0;
+  border-bottom: 1px solid var(--color-line);
+  vertical-align: top;
+
+  @include media.tablet-small {
+    display: block;
+    width: auto;
+    padding: 0;
+    border: 0;
+
+    & + & {
+      margin-top: 10px;
+    }
+
+    &::before {
+      content: attr(data-label);
+      display: block;
+      color: var(--color-text);
+      font-weight: 700;
+    }
+  }
+}
