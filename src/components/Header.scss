@@ -20,6 +20,10 @@
   @include media.phone {
     gap: 8px;
   }
+
+  @include media.phone-landscape {
+    padding-block: 4px;
+  }
 }
 
 .header__nav {
@@ -44,6 +48,13 @@
     background: var(--color-ground);
     font-size: 18px;
   }
+
+  @include media.phone-landscape {
+    flex-wrap: wrap;
+    gap: 0 28px;
+    padding-block: 4px;
+    font-size: 16px;
+  }
 }
 
 .header__link {
@@ -59,6 +70,14 @@
 
     & + & {
       border-top: 1px solid var(--color-line);
+    }
+  }
+
+  @include media.phone-landscape {
+    padding: 10px 0;
+
+    & + & {
+      border-top: 0;
     }
   }
 }
@@ -108,6 +127,10 @@
     padding: 0;
     border-radius: 50%;
   }
+
+  @include media.phone-landscape {
+    min-height: 40px;
+  }
 }
 
 .header__number {
@@ -137,12 +160,21 @@
   @include media.tablet {
     display: grid;
   }
+
+  @include media.phone-landscape {
+    width: 40px;
+    height: 40px;
+  }
 }
 
 .header--open {
   .header__nav {
     @include media.tablet {
       display: grid;
+    }
+
+    @include media.phone-landscape {
+      display: flex;
     }
   }
 

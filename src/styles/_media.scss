@@ -10,6 +10,13 @@
   }
 }
 
+// Телефон, повёрнутый на бок: места по высоте мало
+@mixin phone-landscape {
+  @media (max-width: 1080px) and (max-height: 500px) and (orientation: landscape) {
+    @content;
+  }
+}
+
 @mixin phone {
   @media (max-width: 520px) {
     @content;

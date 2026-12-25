@@ -12,6 +12,8 @@ import './Header.scss'
 
 const MENU_ID = 'site-menu'
 const MENU_CLOSE_KEY = 'Escape'
+// Случайный сдвиг пальца при нажатии не должен закрывать меню
+const MENU_CLOSE_SCROLL_DISTANCE = 10
 
 const MENU_LINKS = [
   { sectionId: SECTION_ID.services, title: 'Услуги' },
@@ -47,12 +49,22 @@ export const Header = () => {
       }
     }
 
+    const openedAtScroll = window.scrollY
+
+    const closeOnScroll = () => {
+      if (Math.abs(window.scrollY - openedAtScroll) > MENU_CLOSE_SCROLL_DISTANCE) {
+        setIsMenuOpen(false)
+      }
+    }
+
     document.addEventListener('click', closeOnOutsideClick)
     document.addEventListener('keydown', closeOnKey)
+    document.addEventListener('scroll', closeOnScroll, { passive: true })
 
     return () => {
       document.removeEventListener('click', closeOnOutsideClick)
       document.removeEventListener('keydown', closeOnKey)
+      document.removeEventListener('scroll', closeOnScroll)
     }
   }, [isMenuOpen])
 

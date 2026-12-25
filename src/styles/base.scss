@@ -37,6 +37,10 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 76px;
+
+  @include media.phone-landscape {
+    scroll-padding-top: 52px;
+  }
 }
 
 body {
@@ -48,7 +52,11 @@ body {
   -webkit-font-smoothing: antialiased;
 
   @include media.tablet-small {
-    padding-bottom: 84px;
+    padding-bottom: 61px;
+  }
+
+  @include media.phone-landscape {
+    padding-bottom: 0;
   }
 }
 
