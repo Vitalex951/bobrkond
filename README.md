@@ -32,3 +32,4 @@ npm run dev
 - `src/server`, `src/app/api/request`: приём заявок и отправка в Telegram
 
 Папки `mockup-dark` (утверждённый макет) и `photo-originals` (исходные фото) хранятся только на компьютере, в репозиторий не попадают.
+# bobrkond
