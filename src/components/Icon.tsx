@@ -1,5 +1,6 @@
 type TIconName =
   | 'arrow'
+  | 'up'
   | 'phone'
   | 'menu'
   | 'plus'

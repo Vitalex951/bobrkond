@@ -1,0 +1,138 @@
+@use '../styles/media';
+
+.scroll-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 2;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s,
+    visibility 0.25s;
+
+  // Кнопка маленькая, поэтому область нажатия шире рисунка
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+  }
+
+  // Над нижней панелью с кнопками «Позвонить» и «Заявка»
+  @include media.tablet-small {
+    right: 16px;
+    bottom: calc(66px + max(8px, env(safe-area-inset-bottom)));
+  }
+
+  @include media.phone-landscape {
+    bottom: 16px;
+  }
+}
+
+.scroll-top--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+
+  .scroll-top__beaver {
+    animation: scroll-top-peek 5s ease-in-out infinite;
+  }
+
+  .scroll-top__air {
+    animation: scroll-top-blow 1.8s ease-in infinite;
+  }
+}
+
+body:has(.header--open) .scroll-top {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.scroll-top__beaver {
+  position: absolute;
+  top: -7px;
+  left: 2px;
+  width: 28px;
+  height: auto;
+}
+
+.scroll-top__unit {
+  position: absolute;
+  inset: 12px 0 auto;
+  display: grid;
+  justify-items: center;
+  height: 15px;
+  padding-top: 1px;
+  border-radius: 4px 4px 5px 5px;
+  background: var(--gradient-unit);
+  box-shadow: 0 3px 8px rgb(var(--shade-ground) / 45%);
+  color: var(--color-on-accent);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto 4px 2px;
+    height: 1px;
+    background: var(--color-unit-line);
+  }
+
+  .icon {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    stroke-width: 3.6;
+  }
+}
+
+.scroll-top__air {
+  position: absolute;
+  inset: 28px 7px auto;
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--color-brand) 0 1px, transparent 1px 8px);
+  opacity: 0;
+}
+
+@keyframes scroll-top-peek {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  75%,
+  85% {
+    transform: translateY(5px);
+  }
+}
+
+@keyframes scroll-top-blow {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+
+  40% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-top__beaver,
+  .scroll-top__air {
+    animation: none !important;
+  }
+}

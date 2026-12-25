@@ -5,6 +5,7 @@ import type { ReactNode } from 'react'
 import { CallBar } from '@/components/CallBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
+import { ScrollTop } from '@/components/ScrollTop'
 import { BRAND, IS_SITE_PUBLIC, SEO, SITE_URL } from '@/constants/site'
 import previewPhoto from '@/assets/images/card-choice.jpg'
 
@@ -42,6 +43,7 @@ const RootLayout = ({ children }: TRootLayout) => (
       {children}
       <Footer />
       <CallBar />
+      <ScrollTop />
     </body>
   </html>
 )
