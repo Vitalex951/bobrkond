@@ -1,0 +1,63 @@
+@use '../styles/media';
+
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+
+  // Фото занимает только верх экрана, чтобы кондиционер был виден над заголовком
+  @include media.tablet-small {
+    bottom: auto;
+    height: 620px;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgb(var(--shade-ground) / 60%), transparent 150px),
+      linear-gradient(90deg, rgb(var(--shade-ground) / 82%), rgb(var(--shade-ground) / 28%) 72%),
+      linear-gradient(0deg, var(--color-ground), transparent 34%);
+
+    @include media.tablet-small {
+      background:
+        linear-gradient(180deg, rgb(var(--shade-ground) / 70%), transparent 90px),
+        linear-gradient(
+          180deg,
+          rgb(var(--shade-ground) / 20%) 140px,
+          rgb(var(--shade-ground) / 76%) 200px,
+          var(--color-ground)
+        );
+    }
+  }
+}
+
+.hero-scene__photo {
+  opacity: 0;
+  transition: opacity 1.4s ease-in-out;
+}
+
+// Кондиционер на каждом фото висит в своём месте, на узком экране сдвигаем кадр к нему
+.hero-scene__photo--room {
+  @include media.tablet-small {
+    object-position: 4% 0;
+  }
+}
+
+.hero-scene__photo--flat {
+  @include media.tablet-small {
+    object-position: 56% 0;
+  }
+}
+
+.hero-scene__photo--business {
+  @include media.tablet-small {
+    object-position: 50% 0;
+  }
+}
+
+.hero-scene__photo--active {
+  opacity: 1;
+}

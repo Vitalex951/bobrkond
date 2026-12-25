@@ -1,13 +1,13 @@
 'use client'
 
-import classNames from 'classnames'
 import { useState } from 'react'
 import Image from 'next/image'
 
+import { HeroScene } from '@/components/HeroScene'
 import { Picker } from '@/components/Picker'
 import { useRequest } from '@/components/RequestProvider'
 import { getPlaceDescription } from '@/helpers/getPlaceDescription'
-import { DEFAULT_AREA, DEFAULT_PLACE, PLACES } from '@/constants/picker'
+import { DEFAULT_AREA, DEFAULT_PLACE } from '@/constants/picker'
 import type { TArea, TPlace } from '@/constants/picker'
 import { CONTACTS } from '@/constants/site'
 import masterAvatar from '@/assets/images/master-avatar.jpg'
@@ -21,12 +21,13 @@ const FACTS = [
 ]
 
 export const Hero = () => {
-  const [place, setPlace] = useState(DEFAULT_PLACE)
+  const [chosenPlace, setChosenPlace] = useState<TPlace | null>(null)
   const [area, setArea] = useState(DEFAULT_AREA)
   const { setPlaceDescription } = useRequest()
+  const place = chosenPlace ?? DEFAULT_PLACE
 
   const changePlace = (newPlace: TPlace) => {
-    setPlace(newPlace)
+    setChosenPlace(newPlace)
     setPlaceDescription(getPlaceDescription(newPlace, area))
   }
 
@@ -37,19 +38,7 @@ export const Hero = () => {
 
   return (
     <section className="hero">
-      <div className="hero__scene" aria-hidden="true">
-        {PLACES.map(({ value, photo }) => (
-          <Image
-            className={classNames('hero__photo', { 'hero__photo--active': value === place.value })}
-            key={value}
-            src={photo}
-            alt=""
-            fill
-            sizes="100vw"
-            preload={value === DEFAULT_PLACE.value}
-          />
-        ))}
-      </div>
+      <HeroScene chosenPlace={chosenPlace} />
       <div className="hero__layout">
         <div className="hero__content">
           <div className="hero__intro">

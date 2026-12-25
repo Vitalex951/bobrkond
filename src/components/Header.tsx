@@ -14,6 +14,8 @@ const MENU_ID = 'site-menu'
 const MENU_CLOSE_KEY = 'Escape'
 // Случайный сдвиг пальца при нажатии не должен закрывать меню
 const MENU_CLOSE_SCROLL_DISTANCE = 10
+// Выше этой прокрутки шапка прозрачная и лежит прямо на фото
+const SOLID_HEADER_SCROLL = 40
 
 const MENU_LINKS = [
   { sectionId: SECTION_ID.services, title: 'Услуги' },
@@ -25,11 +27,21 @@ const MENU_LINKS = [
 
 export const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const headerRef = useRef<HTMLElement | null>(null)
   const toggleRef = useRef<HTMLButtonElement | null>(null)
 
   const closeMenu = () => setIsMenuOpen(false)
   const toggleMenu = () => setIsMenuOpen((isOpen) => !isOpen)
+
+  useEffect(() => {
+    const updateIsScrolled = () => setIsScrolled(window.scrollY > SOLID_HEADER_SCROLL)
+
+    updateIsScrolled()
+    document.addEventListener('scroll', updateIsScrolled, { passive: true })
+
+    return () => document.removeEventListener('scroll', updateIsScrolled)
+  }, [])
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -69,7 +81,10 @@ export const Header = () => {
   }, [isMenuOpen])
 
   return (
-    <header className={classNames('header', { 'header--open': isMenuOpen })} ref={headerRef}>
+    <header
+      className={classNames('header', { 'header--open': isMenuOpen, 'header--solid': isScrolled || isMenuOpen })}
+      ref={headerRef}
+    >
       <a href={getSectionHref(SECTION_ID.top)} onClick={closeMenu}>
         <Logo />
       </a>

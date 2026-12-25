@@ -2,17 +2,17 @@ export const PLACES = [
   {
     value: 'room',
     title: 'Одна комната',
-    photo: 'https://images.unsplash.com/photo-1724582586529-62622e50c0b3?auto=format&fit=crop&w=2000&q=80',
+    photo: 'https://images.unsplash.com/photo-1738168246881-40f35f8aba0a?auto=format&fit=crop&w=2000&q=80',
   },
   {
     value: 'flat',
     title: 'Несколько комнат',
-    photo: 'https://images.unsplash.com/photo-1761679296910-0a0078baa1ea?auto=format&fit=crop&w=2000&q=80',
+    photo: 'https://images.unsplash.com/photo-1707408115868-c7a8a15d3c6d?auto=format&fit=crop&w=2000&q=80',
   },
   {
     value: 'business',
     title: 'Офис или кафе',
-    photo: 'https://images.unsplash.com/photo-1770739538932-433941c1267e?auto=format&fit=crop&w=2000&q=80',
+    photo: 'https://images.unsplash.com/photo-1643877107082-8ee9da17c090?auto=format&fit=crop&w=2000&q=80',
   },
 ]
 

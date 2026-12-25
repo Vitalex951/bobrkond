@@ -8,34 +8,9 @@
   padding: 108px var(--gutter) 48px;
   isolation: isolate;
 
-  @include media.phone {
-    padding-top: 92px;
+  @include media.tablet-small {
+    padding-top: 184px;
   }
-}
-
-.hero__scene {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background:
-      linear-gradient(90deg, rgb(var(--shade-ground) / 82%), rgb(var(--shade-ground) / 28%) 72%),
-      linear-gradient(0deg, var(--color-ground), transparent 34%);
-  }
-}
-
-.hero__photo {
-  opacity: 0;
-  transition: opacity 0.7s;
-}
-
-.hero__photo--active {
-  opacity: 1;
 }
 
 .hero__layout {
