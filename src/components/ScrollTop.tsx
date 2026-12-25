@@ -31,7 +31,7 @@ export const ScrollTop = () => {
       aria-label="Наверх"
       onClick={scrollToTop}
     >
-      <Image className="scroll-top__beaver" src={beaver} alt="" sizes="28px" />
+      <Image className="scroll-top__beaver" src={beaver} alt="" sizes="40px" />
       <span className="scroll-top__unit">
         <Icon name="up" />
       </span>

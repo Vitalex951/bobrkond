@@ -6,11 +6,13 @@
   // Выше плашки Netlify. Без плашки хватит 24px, а на телефоне боком 16px
   bottom: 116px;
   z-index: 2;
-  width: 32px;
-  height: 32px;
+  width: 3.2em;
+  height: 3.2em;
   padding: 0;
   border: 0;
   background: none;
+  // Весь рисунок задан в em, размер кнопки меняется только здесь
+  font-size: 14px;
   cursor: pointer;
   opacity: 0;
   visibility: hidden;
@@ -20,11 +22,11 @@
     transform 0.25s,
     visibility 0.25s;
 
-  // Кнопка маленькая, поэтому область нажатия шире рисунка
+  // Область нажатия шире рисунка
   &::before {
     content: '';
     position: absolute;
-    inset: -8px;
+    inset: -6px;
   }
 
   // Над нижней панелью с кнопками «Позвонить» и «Заявка»
@@ -59,35 +61,35 @@ body:has(.header--open) .scroll-top {
 
 .scroll-top__beaver {
   position: absolute;
-  top: -7px;
-  left: 2px;
-  width: 28px;
+  top: -0.7em;
+  left: 0.2em;
+  width: 2.8em;
   height: auto;
 }
 
 .scroll-top__unit {
   position: absolute;
-  inset: 12px 0 auto;
+  inset: 1.2em 0 auto;
   display: grid;
   justify-items: center;
-  height: 15px;
-  padding-top: 1px;
-  border-radius: 4px 4px 5px 5px;
+  height: 1.5em;
+  padding-top: 0.1em;
+  border-radius: 0.4em 0.4em 0.5em 0.5em;
   background: var(--gradient-unit);
-  box-shadow: 0 3px 8px rgb(var(--shade-ground) / 45%);
+  box-shadow: 0 0.3em 0.8em rgb(var(--shade-ground) / 45%);
   color: var(--color-on-accent);
 
   &::after {
     content: '';
     position: absolute;
-    inset: auto 4px 2px;
+    inset: auto 0.4em 0.2em;
     height: 1px;
     background: var(--color-unit-line);
   }
 
   .icon {
-    width: 10px;
-    height: 10px;
+    width: 1em;
+    height: 1em;
     border-radius: 50%;
     background: var(--color-accent);
     stroke-width: 3.6;
@@ -96,9 +98,9 @@ body:has(.header--open) .scroll-top {
 
 .scroll-top__air {
   position: absolute;
-  inset: 28px 7px auto;
-  height: 5px;
-  background: repeating-linear-gradient(90deg, var(--color-brand) 0 1px, transparent 1px 8px);
+  inset: 2.8em 0.7em auto;
+  height: 0.5em;
+  background: repeating-linear-gradient(90deg, var(--color-brand) 0 0.1em, transparent 0.1em 0.8em);
   opacity: 0;
 }
 
@@ -111,14 +113,14 @@ body:has(.header--open) .scroll-top {
 
   75%,
   85% {
-    transform: translateY(5px);
+    transform: translateY(0.5em);
   }
 }
 
 @keyframes scroll-top-blow {
   from {
     opacity: 0;
-    transform: translateY(-2px);
+    transform: translateY(-0.2em);
   }
 
   40% {
@@ -127,7 +129,7 @@ body:has(.header--open) .scroll-top {
 
   to {
     opacity: 0;
-    transform: translateY(3px);
+    transform: translateY(0.3em);
   }
 }
 
