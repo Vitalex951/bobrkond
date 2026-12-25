@@ -1,0 +1,18 @@
+@use '../styles/media';
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 16px 48px;
+  align-items: end;
+  margin-bottom: clamp(28px, 4vw, 52px);
+
+  @include media.tablet-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.section-head__lead {
+  color: var(--color-muted);
+  font-size: 17px;
+}

@@ -1,0 +1,30 @@
+@use '../styles/media';
+
+.coverage {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: 40px 64px;
+  align-items: center;
+
+  @include media.tablet-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.coverage__list {
+  margin-top: 36px;
+}
+
+.coverage__item {
+  padding: 20px 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.coverage__item--main h3 {
+  color: var(--color-accent);
+}
+
+.coverage__text {
+  margin-top: 4px;
+  color: var(--color-muted);
+}

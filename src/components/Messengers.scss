@@ -1,0 +1,52 @@
+.messengers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.messengers__hint {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.messengers__list {
+  display: flex;
+  gap: 12px;
+}
+
+.messengers__link {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  transition: filter 0.2s;
+
+  &:hover {
+    filter: brightness(1.15);
+  }
+}
+
+.messengers__icon {
+  width: 21px;
+  height: 21px;
+  fill: currentColor;
+}
+
+.messengers__link--telegram {
+  background: var(--color-telegram);
+}
+
+.messengers__link--whatsapp {
+  background: var(--color-whatsapp);
+}
+
+.messengers__link--viber {
+  background: var(--color-viber);
+}
+
+.messengers__link--instagram {
+  background: var(--gradient-instagram);
+}

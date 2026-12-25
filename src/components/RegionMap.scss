@@ -1,0 +1,75 @@
+@use '../styles/media';
+
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.map__area {
+  fill: var(--color-map-area);
+  stroke: var(--color-brand);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.map__city {
+  fill: var(--color-brand);
+  font-size: 25px;
+  font-weight: 600;
+
+  text {
+    fill: var(--color-text);
+  }
+
+  @include media.phone {
+    font-size: 40px;
+  }
+}
+
+.map__city--main {
+  font-size: 36px;
+  font-weight: 800;
+
+  text {
+    fill: var(--color-accent);
+  }
+
+  @include media.phone {
+    font-size: 44px;
+  }
+}
+
+.map__city--minor text {
+  @include media.phone {
+    display: none;
+  }
+}
+
+.map__pin {
+  fill: var(--color-accent);
+}
+
+.map__pulse {
+  fill: var(--color-accent);
+  opacity: 0.22;
+}
+
+.map__label--below {
+  dominant-baseline: hanging;
+  text-anchor: middle;
+}
+
+.map__label--above {
+  text-anchor: middle;
+}
+
+.map__label--left {
+  dominant-baseline: central;
+  text-anchor: end;
+}
+
+.map__label--right {
+  dominant-baseline: central;
+}

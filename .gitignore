@@ -1,0 +1,12 @@
+node_modules
+.next
+.netlify
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.DS_Store
+.idea
+*.zip
+mockup-dark
+photo-originals

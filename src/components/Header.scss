@@ -1,0 +1,152 @@
+@use '../styles/media';
+
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 6px var(--gutter);
+  border-bottom: 1px solid var(--color-glass-line);
+  background: var(--color-header);
+  backdrop-filter: blur(18px);
+
+  @include media.tablet {
+    gap: 12px;
+  }
+
+  @include media.phone {
+    gap: 8px;
+  }
+}
+
+.header__nav {
+  display: flex;
+  flex: none;
+  gap: 28px;
+  margin-right: auto;
+  padding-left: 32px;
+  border-left: 1px solid var(--color-glass-line);
+  font-size: 15px;
+  font-weight: 600;
+
+  @include media.tablet {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    gap: 0;
+    margin: 0;
+    padding: 8px var(--gutter) 20px;
+    border-bottom: 1px solid var(--color-glass-line);
+    border-left: 0;
+    background: var(--color-ground);
+    font-size: 18px;
+  }
+}
+
+.header__link {
+  padding: 10px 0;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+
+  @include media.tablet {
+    padding: 14px 0;
+
+    & + & {
+      border-top: 1px solid var(--color-line);
+    }
+  }
+}
+
+.header__link--phone {
+  display: none;
+  color: var(--color-accent);
+
+  @include media.phone {
+    display: block;
+  }
+}
+
+.header__phone {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 16px;
+  border: 1px solid var(--color-accent);
+  border-radius: 21px;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--color-glass-chip-hover);
+  }
+
+  .icon {
+    width: 18px;
+    height: 18px;
+    color: var(--color-accent);
+    fill: currentColor;
+  }
+
+  @include media.tablet {
+    margin-left: auto;
+  }
+
+  @include media.phone {
+    justify-content: center;
+    width: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+  }
+}
+
+.header__number {
+  @include media.phone {
+    display: none;
+  }
+}
+
+.header__toggle {
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-glass-chip);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--color-glass-chip-hover);
+  }
+
+  @include media.tablet {
+    display: grid;
+  }
+}
+
+.header--open {
+  .header__nav {
+    @include media.tablet {
+      display: grid;
+    }
+  }
+
+  .header__toggle .icon {
+    transform: rotate(45deg);
+  }
+}

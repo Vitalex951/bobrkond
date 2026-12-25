@@ -1,0 +1,22 @@
+@use '../styles/media';
+
+.call-bar {
+  display: none;
+
+  @include media.tablet-small {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 16px max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid var(--color-glass-line);
+    background: var(--color-ground);
+  }
+
+  .button {
+    justify-content: center;
+    min-height: 52px;
+  }
+}

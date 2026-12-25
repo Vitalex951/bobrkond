@@ -1,0 +1,50 @@
+@use '../styles/media';
+
+.logo {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  font-size: 30px;
+
+  @include media.phone {
+    gap: 6px;
+    font-size: 24px;
+  }
+}
+
+.logo--large {
+  gap: 14px;
+  font-size: 38px;
+
+  @include media.phone {
+    font-size: 26px;
+  }
+}
+
+.logo__image {
+  width: 2.7em;
+  height: auto;
+}
+
+.logo__name {
+  display: inline-block;
+  color: var(--color-accent);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  transform: skewX(-9deg);
+}
+
+.logo__accent {
+  color: var(--color-brand);
+}
+
+.logo__tagline {
+  display: block;
+  font-size: 14px;
+
+  @include media.phone {
+    font-size: 12px;
+  }
+}

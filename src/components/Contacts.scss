@@ -1,0 +1,61 @@
+@use '../styles/media';
+
+.contacts {
+  position: relative;
+  margin-top: clamp(72px, 9vw, 136px);
+  padding: clamp(64px, 8vw, 120px) var(--gutter);
+  isolation: isolate;
+}
+
+.contacts__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      0deg,
+      var(--color-ground),
+      rgb(var(--shade-ground) / 45%) 50%,
+      var(--color-ground)
+    );
+  }
+}
+
+.contacts__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: 48px 80px;
+  align-items: center;
+
+  @include media.tablet-small {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.contacts__phone {
+  display: block;
+  width: fit-content;
+  margin-top: 32px;
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  white-space: nowrap;
+}
+
+.contacts__mail {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: 20px;
+  font-weight: 600;
+  transition: color 0.2s;
+
+  &:hover {
+    color: var(--color-accent);
+  }
+}
