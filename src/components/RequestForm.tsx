@@ -1,7 +1,8 @@
 'use client'
 
+import classNames from 'classnames'
 import { useState } from 'react'
-import type { ChangeEvent, SubmitEvent } from 'react'
+import type { ChangeEvent, InvalidEvent, SubmitEvent } from 'react'
 
 import { Icon } from '@/components/Icon'
 import { Messengers } from '@/components/Messengers'
@@ -22,6 +23,8 @@ const FIELD_ID = {
   consent: 'request-consent',
 }
 
+const CONSENT_ERROR_ID = 'request-consent-error'
+
 const STATUS_TEXT: Record<TStatus, string> = {
   idle: '',
   sending: 'Отправляю заявку…',
@@ -31,9 +34,19 @@ const STATUS_TEXT: Record<TStatus, string> = {
 
 export const RequestForm = () => {
   const [status, setStatus] = useState<TStatus>('idle')
+  const [isConsentMissing, setIsConsentMissing] = useState(false)
   const { placeDescription, setPlaceDescription, nameInputRef } = useRequest()
 
   const changePlaceDescription = ({ target }: ChangeEvent<HTMLInputElement>) => setPlaceDescription(target.value)
+  const hideConsentError = () => setIsConsentMissing(false)
+
+  // Вместо маленькой подсказки браузера показываем свою, прямо под галочкой
+  const showConsentError = (event: InvalidEvent<HTMLInputElement>) => {
+    event.preventDefault()
+    event.currentTarget.focus()
+    setStatus('idle')
+    setIsConsentMissing(true)
+  }
 
   const sendRequest = async (event: SubmitEvent<HTMLFormElement>) => {
     const { currentTarget: form } = event
@@ -82,10 +95,14 @@ export const RequestForm = () => {
       <input className="form__trap" name={REQUEST_FIELD.trap} tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <label className="form__consent" htmlFor={FIELD_ID.consent}>
         <input
-          className="form__checkbox"
+          className={classNames('form__checkbox', { 'form__checkbox--invalid': isConsentMissing })}
           id={FIELD_ID.consent}
           name={REQUEST_FIELD.consent}
           type="checkbox"
+          aria-invalid={isConsentMissing}
+          aria-describedby={isConsentMissing ? CONSENT_ERROR_ID : undefined}
+          onInvalid={showConsentError}
+          onChange={hideConsentError}
           required
         />
         <span>
@@ -96,6 +113,11 @@ export const RequestForm = () => {
           .
         </span>
       </label>
+      {isConsentMissing && (
+        <p className="form__error" id={CONSENT_ERROR_ID} role="alert">
+          Поставьте галочку, чтобы отправить заявку
+        </p>
+      )}
       <button className="button" type="submit" disabled={status === 'sending'}>
         Отправить заявку
         <Icon name="arrow" />

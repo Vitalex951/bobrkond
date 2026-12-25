@@ -66,6 +66,23 @@
   accent-color: var(--color-accent);
 }
 
+.form__checkbox--invalid {
+  border-radius: 4px;
+
+  &,
+  &:focus-visible {
+    outline: 2px solid var(--color-error);
+    outline-offset: 2px;
+  }
+}
+
+.form__error {
+  margin-top: -8px;
+  color: var(--color-error);
+  font-size: 14px;
+  font-weight: 600;
+}
+
 .form__status {
   font-weight: 600;
 
