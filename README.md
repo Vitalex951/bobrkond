@@ -23,7 +23,7 @@ npm run dev
 
 ## Отзывы
 
-Блок отзывов скрыт, пока клиенты не подтвердили тексты. После подтверждения поставьте `isConfirmed: true` нужному отзыву в `src/components/Reviews.tsx`.
+На сайт попадают только отзывы с `isConfirmed: true` в `src/components/Reviews.tsx`. Ставьте его, когда клиент подтвердил текст.
 
 ## Где что лежит
 
@@ -32,4 +32,3 @@ npm run dev
 - `src/server`, `src/app/api/request`: приём заявок и отправка в Telegram
 
 Папки `mockup-dark` (утверждённый макет) и `photo-originals` (исходные фото) хранятся только на компьютере, в репозиторий не попадают.
-# bobrkond
