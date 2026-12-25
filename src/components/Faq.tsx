@@ -57,7 +57,7 @@ export const Faq = () => (
       ))}
     </div>
     <aside className="faq__help">
-      <Image className="faq__mascot" src={logoMark} alt="" sizes="230px" />
+      <Image className="faq__mascot" src={logoMark} alt="" sizes="180px" />
       <h3>Не нашли ответ?</h3>
       <p className="faq__hint">Спросите меня напрямую, помогу разобраться.</p>
       <a className="button" href={CONTACTS.phoneHref}>

@@ -10,13 +10,8 @@
 }
 
 .not-found__mascot {
-  width: min(100%, 300px);
+  width: min(100%, 220px);
   height: auto;
-  mix-blend-mode: lighten;
-  // Растворяет края картинки, иначе на фоне видна её граница
-  mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent),
-    linear-gradient(to bottom, transparent, #000 5% 95%, transparent);
-  mask-composite: intersect;
 }
 
 .not-found__title {

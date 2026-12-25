@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 
 const NotFoundPage = () => (
   <main className="not-found">
-    <Image className="not-found__mascot" src={logoMark} alt="" sizes="300px" priority />
+    <Image className="not-found__mascot" src={logoMark} alt="" sizes="220px" priority />
     <h1 className="not-found__title">{TITLE}</h1>
     <p className="not-found__text">Возможно, ссылка устарела или в адресе опечатка.</p>
     <div className="not-found__actions">

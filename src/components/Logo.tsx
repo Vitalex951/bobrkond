@@ -12,7 +12,7 @@ type TLogo = {
 
 export const Logo = ({ isLarge = false }: TLogo) => (
   <span className={classNames('logo', { 'logo--large': isLarge })}>
-    <Image className="logo__image" src={logoMark} alt="" sizes="110px" loading="eager" />
+    <Image className="logo__image" src={logoMark} alt="" sizes="90px" loading="eager" />
     <span>
       <span className="logo__name">
         {BRAND.nameStart}

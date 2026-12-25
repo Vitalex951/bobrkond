@@ -23,13 +23,13 @@
 }
 
 .logo__image {
-  width: 2.7em;
+  width: 2.2em;
   height: auto;
 }
 
 .logo__name {
   display: inline-block;
-  color: var(--color-accent);
+  color: var(--color-brand);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.2;
@@ -37,7 +37,7 @@
 }
 
 .logo__accent {
-  color: var(--color-brand);
+  color: var(--color-accent);
 }
 
 .logo__tagline {
