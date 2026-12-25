@@ -1,6 +1,11 @@
-import classNames from 'classnames'
-import Image from 'next/image'
+'use client'
 
+import classNames from 'classnames'
+import { useState } from 'react'
+import type { StaticImageData } from 'next/image'
+
+import { PhotoButton } from '@/components/PhotoButton'
+import { PhotoViewer } from '@/components/PhotoViewer'
 import { SectionHead } from '@/components/SectionHead'
 import breezerRoom from '@/assets/images/breezer-room.jpg'
 import conditionerOutside from '@/assets/images/review-conditioner-outside.jpg'
@@ -33,30 +38,45 @@ const REVIEWS = [
 
 const CONFIRMED_REVIEWS = REVIEWS.filter(({ isConfirmed }) => isConfirmed)
 
-export const Reviews = () => CONFIRMED_REVIEWS.length > 0 && (
-  <section className="section">
-    <SectionHead title="Отзывы" />
-    <div className="reviews">
-      {CONFIRMED_REVIEWS.map(({ name, job, text, photos }) => (
-        <article className="reviews__item" key={name}>
-          <div className="reviews__photos">
-            {photos.map(({ src, alt }) => (
-              <Image
-                className={classNames('reviews__photo', { 'reviews__photo--wide': photos.length === 1 })}
-                key={alt}
-                src={src}
-                alt={alt}
-                sizes={PHOTO_SIZES}
-              />
-            ))}
-          </div>
-          <div className="reviews__body">
-            <h3>{name}</h3>
-            <p className="reviews__job">{job}</p>
-            <p className="reviews__text">{text}</p>
-          </div>
-        </article>
-      ))}
-    </div>
-  </section>
+// Фото всех отзывов листаются подряд
+const REVIEW_PHOTOS = CONFIRMED_REVIEWS.flatMap(({ name, job, photos }) =>
+  photos.map(({ src, alt }) => ({ src, alt, title: name, text: job })),
 )
+
+export const Reviews = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const openPhoto = (openedSrc: StaticImageData) =>
+    setOpenIndex(REVIEW_PHOTOS.findIndex(({ src }) => src === openedSrc))
+  const closeViewer = () => setOpenIndex(null)
+
+  return CONFIRMED_REVIEWS.length > 0 && (
+    <section className="section">
+      <SectionHead title="Отзывы" />
+      <div className="reviews">
+        {CONFIRMED_REVIEWS.map(({ name, job, text, photos }) => (
+          <article className="reviews__item" key={name}>
+            <div className="reviews__photos">
+              {photos.map(({ src, alt }) => (
+                <PhotoButton
+                  className={classNames('reviews__photo', { 'reviews__photo--wide': photos.length === 1 })}
+                  key={alt}
+                  src={src}
+                  alt={alt}
+                  sizes={PHOTO_SIZES}
+                  onClick={() => openPhoto(src)}
+                />
+              ))}
+            </div>
+            <div className="reviews__body">
+              <h3>{name}</h3>
+              <p className="reviews__job">{job}</p>
+              <p className="reviews__text">{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      {openIndex !== null && <PhotoViewer photos={REVIEW_PHOTOS} startIndex={openIndex} onClose={closeViewer} />}
+    </section>
+  )
+}

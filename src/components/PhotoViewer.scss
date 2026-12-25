@@ -1,0 +1,133 @@
+@use '../styles/media';
+
+// Пока открыто фото, страница под ним не прокручивается
+html:has(.photo-viewer[open]) {
+  overflow: hidden;
+}
+
+.photo-viewer {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 24px;
+  border: 0;
+  background: rgb(var(--shade-ground) / 96%);
+  color: var(--color-text);
+  overscroll-behavior: contain;
+
+  &[open] {
+    display: grid;
+    grid-template:
+      'previous stage next' minmax(0, 1fr)
+      'footer footer footer' auto / 56px minmax(0, 1fr) 56px;
+    gap: 16px;
+    align-items: center;
+  }
+
+  &::backdrop {
+    background: none;
+  }
+
+  @include media.tablet-small {
+    padding: 72px 16px 16px;
+
+    &[open] {
+      grid-template:
+        'stage stage stage' minmax(0, 1fr)
+        'previous footer next' auto / 48px minmax(0, 1fr) 48px;
+      gap: 16px 8px;
+    }
+  }
+
+  @include media.phone-landscape {
+    padding: 10px 16px;
+
+    &[open] {
+      gap: 8px;
+    }
+  }
+}
+
+.photo-viewer__stage {
+  grid-area: stage;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  height: 100%;
+}
+
+// Фото видно целиком и не растягивается больше своего размера
+.photo-viewer__photo {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 100%;
+  border-radius: var(--radius);
+  object-fit: contain;
+}
+
+.photo-viewer__footer {
+  grid-area: footer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px 32px;
+  text-align: center;
+}
+
+.photo-viewer__title {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.photo-viewer__text {
+  color: var(--color-muted);
+  font-size: 14px;
+}
+
+.photo-viewer__video {
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  font-size: 15px;
+}
+
+.photo-viewer__button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--color-glass-line);
+  border-radius: 50%;
+  background: var(--color-glass);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color 0.2s;
+
+  &:hover {
+    background: var(--color-surface-hover);
+  }
+}
+
+.photo-viewer__button--previous {
+  grid-area: previous;
+
+  .icon {
+    transform: scaleX(-1);
+  }
+}
+
+.photo-viewer__button--next {
+  grid-area: next;
+  justify-self: end;
+}
+
+.photo-viewer__button--close {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+}

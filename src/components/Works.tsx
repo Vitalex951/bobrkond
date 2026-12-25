@@ -1,6 +1,9 @@
-import Image from 'next/image'
+'use client'
 
-import { Icon } from '@/components/Icon'
+import { useState } from 'react'
+
+import { PhotoButton } from '@/components/PhotoButton'
+import { PhotoViewer } from '@/components/PhotoViewer'
 import { SectionHead } from '@/components/SectionHead'
 import { CONTACTS, SECTION_ID } from '@/constants/site'
 import facadeCover from '@/assets/images/facade-cover.jpg'
@@ -77,22 +80,36 @@ const WORKS = [
 
 const getVideoHref = (videoId: string) => `${CONTACTS.instagramProfileHref}reel/${videoId}/`
 
-export const Works = () => (
-  <section className="section" id={SECTION_ID.works}>
-    <SectionHead
-      title="Работы"
-      lead="Кадры с настоящих объектов. Нажмите на любой, чтобы посмотреть видео в Инстаграме."
-    />
-    <div className="works">
-      {WORKS.map(({ title, photo, alt, videoId }) => (
-        <a className="works__item" key={title} href={getVideoHref(videoId)} target="_blank" rel="noopener">
-          <Image src={photo} alt={alt} sizes={PHOTO_SIZES} />
-          <span className="works__play">
-            <Icon name="play" />
-          </span>
-          <span className="works__caption">{title}</span>
-        </a>
-      ))}
-    </div>
-  </section>
-)
+const WORK_PHOTOS = WORKS.map(({ title, photo, alt, videoId }) => ({
+  src: photo,
+  alt,
+  title,
+  videoHref: getVideoHref(videoId),
+}))
+
+export const Works = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const closeViewer = () => setOpenIndex(null)
+
+  return (
+    <section className="section" id={SECTION_ID.works}>
+      <SectionHead title="Работы" lead="Кадры с настоящих объектов. Нажмите на любой, чтобы рассмотреть." />
+      <div className="works">
+        {WORK_PHOTOS.map(({ src, alt, title }, photoIndex) => (
+          <PhotoButton
+            className="works__item"
+            key={title}
+            src={src}
+            alt={alt}
+            sizes={PHOTO_SIZES}
+            onClick={() => setOpenIndex(photoIndex)}
+          >
+            <span className="works__caption">{title}</span>
+          </PhotoButton>
+        ))}
+      </div>
+      {openIndex !== null && <PhotoViewer photos={WORK_PHOTOS} startIndex={openIndex} onClose={closeViewer} />}
+    </section>
+  )
+}

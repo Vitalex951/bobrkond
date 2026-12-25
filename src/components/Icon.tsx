@@ -7,6 +7,8 @@ type TIconName =
   | 'tool'
   | 'shield'
   | 'play'
+  | 'zoom'
+  | 'close'
   | 'mail'
   | 'instagram'
   | 'whatsapp'
