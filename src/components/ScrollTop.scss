@@ -3,7 +3,8 @@
 .scroll-top {
   position: fixed;
   right: 24px;
-  bottom: 24px;
+  // Выше плашки Netlify. Без плашки хватит 24px, а на телефоне боком 16px
+  bottom: 116px;
   z-index: 2;
   width: 32px;
   height: 32px;
@@ -33,7 +34,7 @@
   }
 
   @include media.phone-landscape {
-    bottom: 16px;
+    bottom: 72px;
   }
 }
 
