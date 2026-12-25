@@ -47,4 +47,5 @@ export const SECTION_ID = {
   contacts: 'contacts',
 }
 
+export const HOME_PATH = '/'
 export const PRIVACY_PATH = '/privacy'

@@ -1,0 +1,41 @@
+@use '../styles/media';
+
+.not-found {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 80vh;
+  padding: 116px var(--gutter) 48px;
+  text-align: center;
+}
+
+.not-found__mascot {
+  width: min(100%, 300px);
+  height: auto;
+  mix-blend-mode: lighten;
+  // Растворяет края картинки, иначе на фоне видна её граница
+  mask-image: linear-gradient(to right, transparent, #000 5% 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5% 95%, transparent);
+  mask-composite: intersect;
+}
+
+.not-found__title {
+  margin-top: 28px;
+  font-size: clamp(32px, 4.2vw, 54px);
+}
+
+.not-found__text {
+  margin-top: 16px;
+  color: var(--color-muted);
+}
+
+.not-found__actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+
+  @include media.phone {
+    flex-direction: column;
+    width: 100%;
+  }
+}
